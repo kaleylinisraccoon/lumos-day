@@ -899,7 +899,7 @@
     // 載入 Love Letters 留言
     async function loadMessages() {
       messageList.innerHTML =
-        '<div class="empty-memories">正在讀取留言 ♡</div>';
+        '<div class="empty-memories">正在讀取留言</div>';
 
       const { data, error } = await supabaseClient
         .from("couple_messages")
@@ -917,7 +917,7 @@
 
       if (!data || data.length === 0) {
         messageList.innerHTML =
-          '<div class="empty-memories">還沒有留言，寫下第一句話吧 ♡</div>';
+          '<div class="empty-memories">還沒有留言，寫下第一句話吧</div>';
         return;
       }
 
@@ -935,7 +935,7 @@
 
         const author = document.createElement("span");
         author.className = "message-author";
-        author.textContent = isMine ? "🐾 我" : "♡ 對方";
+        author.textContent = isMine ? "🐈我" : "🐕對方";
 
         const time = document.createElement("span");
         time.textContent = new Date(message.created_at).toLocaleString(
@@ -1006,13 +1006,13 @@
         .value.trim();
 
       if (!content) {
-        messageStatus.textContent = "請先寫下一點想說的話 ♡";
+        messageStatus.textContent = "說話";
         return;
       }
 
       sendMessageButton.disabled = true;
       sendMessageButton.textContent = "Sending...";
-      messageStatus.textContent = "正在送出留言 ♡";
+      messageStatus.textContent = "正在送出留言";
 
       try {
         const { error } = await supabaseClient
@@ -1029,7 +1029,7 @@
         }
 
         messageForm.reset();
-        messageStatus.textContent = "送出成功！♡";
+        messageStatus.textContent = "送出成功！";
 
         await loadMessages();
 
@@ -1037,7 +1037,7 @@
         messageStatus.textContent = "發生錯誤：" + error.message;
       } finally {
         sendMessageButton.disabled = false;
-        sendMessageButton.textContent = "Send Love ♡";
+        sendMessageButton.textContent = "發送訊息";
       }
     });
 
@@ -1071,7 +1071,7 @@
 
       uploadMemoryButton.disabled = true;
       uploadMemoryButton.textContent = "Uploading...";
-      memoryMessage.textContent = "正在保存回憶，請稍候 ♡";
+      memoryMessage.textContent = "正在保存回憶，請稍候";
 
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
       const storagePath =
@@ -1108,12 +1108,12 @@
             .remove([storagePath]);
 
           memoryMessage.textContent =
-            "回憶保存失敗：" + insertError.message;
+            "儲存失敗：" + insertError.message;
           return;
         }
 
         memoryForm.reset();
-        memoryMessage.textContent = "回憶保存成功！♡";
+        memoryMessage.textContent = "儲存成功！";
 
         await loadMemories();
 

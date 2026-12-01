@@ -436,6 +436,71 @@
       font-size: 13px;
     }
 
+    
+    /* Love Letters 留言板 */
+    #lettersSection {
+      width: calc(100% - 30px);
+      max-width: 650px;
+      margin: 45px auto;
+      padding: 25px 20px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+
+    .message-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    .message-card {
+      padding: 16px;
+      background: #F8F6FC;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .message-card.mine {
+      background: #F1ECF8;
+    }
+
+    .message-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .message-author {
+      color: var(--deep-purple);
+      font-weight: 900;
+    }
+
+    .message-content {
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .delete-message-btn {
+      margin-top: 12px;
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: #B56F87;
+      font-size: 11px;
+    }
+
+    
+
     @media (max-width: 480px) {
       header { padding-top: 27px; }
       header h1 { font-size: 33px; }
@@ -516,7 +581,7 @@
           <small>毛毛相簿</small>
         </a>
 
-        <a class="item" href="#letters">
+        <a class="item" href="#lettersSection">
           <span class="emoji">💌</span>
           <strong>Do you copy?</strong>
           <small>留言區</small>
@@ -569,6 +634,37 @@
           <div class="empty-memories">Loading...... ♡</div>
         </div>
       </section>
+
+
+      <!-- Love Letters 留言板 -->
+      <section id="lettersSection">
+        <div class="section-heading">
+          <h2>💌 Love Letters</h2>
+          <p>A little note for you ♡</p>
+        </div>
+
+        <form class="memory-form" id="messageForm">
+          <label for="messageContent">Write something...</label>
+          <textarea
+            id="messageContent"
+            placeholder="今天有什麼想告訴對方的呢？"
+            maxlength="2000"
+            required
+          ></textarea>
+
+          <button class="upload-btn" id="sendMessageButton" type="submit">
+            Send Love ♡
+          </button>
+
+          <div id="messageStatus" role="status"></div>
+        </form>
+
+        <div id="messageList" class="message-list">
+          <div class="empty-memories">Loading...... ♡</div>
+        </div>
+      </section>
+
+      
     </main>
 
     <footer>
@@ -600,6 +696,11 @@
     const memoryGrid = document.getElementById("memoryGrid");
     const memoryMessage = document.getElementById("memoryMessage");
     const uploadMemoryButton = document.getElementById("uploadMemoryButton");
+    const messageForm = document.getElementById("messageForm");
+    const messageList = document.getElementById("messageList");
+    const messageStatus = document.getElementById("messageStatus");
+    const sendMessageButton = document.getElementById("sendMessageButton");
+
 
     let currentUser = null;
     let currentCoupleId = null;
@@ -640,6 +741,7 @@
 
       showHome(user.email);
       await loadMemories();
+      await loadMessages();
 
       return true;
     }
@@ -794,6 +896,152 @@
     }
 
     // 上傳回憶
+    
+    // 載入 Love Letters 留言
+    async function loadMessages() {
+      messageList.innerHTML =
+        '<div class="empty-memories">正在讀取留言 ♡</div>';
+
+      const { data, error } = await supabaseClient
+        .from("couple_messages")
+        .select("*")
+        .eq("couple_id", currentCoupleId)
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        console.error("Message loading error:", error);
+        messageList.innerHTML =
+          '<div class="empty-memories">留言載入失敗：' +
+          escapeHTML(error.message) + '</div>';
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        messageList.innerHTML =
+          '<div class="empty-memories">還沒有留言，寫下第一句話吧 ♡</div>';
+        return;
+      }
+
+      messageList.innerHTML = "";
+
+      for (const message of data) {
+        const card = document.createElement("article");
+        card.className = "message-card";
+
+        const isMine = message.user_id === currentUser.id;
+        if (isMine) card.classList.add("mine");
+
+        const meta = document.createElement("div");
+        meta.className = "message-meta";
+
+        const author = document.createElement("span");
+        author.className = "message-author";
+        author.textContent = isMine ? "🐾 我" : "♡ 對方";
+
+        const time = document.createElement("span");
+        time.textContent = new Date(message.created_at).toLocaleString(
+          "zh-TW",
+          {
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit"
+          }
+        );
+
+        const content = document.createElement("div");
+        content.className = "message-content";
+        content.textContent = message.content;
+
+        meta.appendChild(author);
+        meta.appendChild(time);
+        card.appendChild(meta);
+        card.appendChild(content);
+
+        // 只能刪除自己發出的留言
+        if (isMine) {
+          const deleteButton = document.createElement("button");
+          deleteButton.className = "delete-message-btn";
+          deleteButton.textContent = "Delete";
+
+          deleteButton.addEventListener("click", async () => {
+            if (!confirm("確定要刪除這則留言嗎？")) return;
+
+            deleteButton.disabled = true;
+
+            const { error: deleteError } = await supabaseClient
+              .from("couple_messages")
+              .delete()
+              .eq("id", message.id)
+              .eq("user_id", currentUser.id)
+              .eq("couple_id", currentCoupleId);
+
+            if (deleteError) {
+              alert("刪除失敗：" + deleteError.message);
+              deleteButton.disabled = false;
+              return;
+            }
+
+            await loadMessages();
+          });
+
+          card.appendChild(deleteButton);
+        }
+
+        messageList.appendChild(card);
+      }
+    }
+
+    // 發送 Love Letters 留言
+    messageForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!currentUser || !currentCoupleId) {
+        messageStatus.textContent = "請先登入。";
+        return;
+      }
+
+      const content = document
+        .getElementById("messageContent")
+        .value.trim();
+
+      if (!content) {
+        messageStatus.textContent = "請先寫下一點想說的話 ♡";
+        return;
+      }
+
+      sendMessageButton.disabled = true;
+      sendMessageButton.textContent = "Sending...";
+      messageStatus.textContent = "正在送出留言 ♡";
+
+      try {
+        const { error } = await supabaseClient
+          .from("couple_messages")
+          .insert({
+            couple_id: currentCoupleId,
+            user_id: currentUser.id,
+            content: content
+          });
+
+        if (error) {
+          messageStatus.textContent = "留言發送失敗：" + error.message;
+          return;
+        }
+
+        messageForm.reset();
+        messageStatus.textContent = "送出成功！♡";
+
+        await loadMessages();
+
+      } catch (error) {
+        messageStatus.textContent = "發生錯誤：" + error.message;
+      } finally {
+        sendMessageButton.disabled = false;
+        sendMessageButton.textContent = "Send Love ♡";
+      }
+    });
+
     memoryForm.addEventListener("submit", async (event) => {
       event.preventDefault();
 

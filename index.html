@@ -885,6 +885,10 @@ let expectedNfcUser = null;
 
     async function checkMember(user) {
 
+      console.log("NFC 預期帳號：", expectedNfcUser?.email);
+      console.log("目前登入帳號：", user.email);
+      console.log("目前網址：", window.location.href);
+      
             // 確認登入帳號是否符合感應的 NFC 卡片
       if (
         !expectedNfcUser ||

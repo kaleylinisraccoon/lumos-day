@@ -734,17 +734,7 @@
         </div>
 
         <form class="memory-form" id="datePlanForm">
-          <label for="planTitle">約會名稱 *</label>
-          <input id="planTitle" type="text" maxlength="100"
-            placeholder="例如：吃飯、看電影、去海邊......" required>
-
-          <label for="planDate">日期</label>
-          <input id="planDate" type="date">
-
-          <label for="planTime">時間</label>
-          <input id="planTime" type="time">
-
-          <label for="planLocation">地點</label>
+          <label for="planLocation">地點 *</label>
           <input id="planLocation" type="text" maxlength="200"
             placeholder="例如：台南美術館">
 
@@ -1143,8 +1133,6 @@
         const details = document.createElement("div");
         details.className = "date-plan-details";
         const lines = [];
-        if (plan.plan_date) lines.push("📅 " + formatPlanDate(plan.plan_date));
-        if (plan.plan_time) lines.push("🕒 " + plan.plan_time.slice(0, 5));
         if (plan.location) lines.push("📍 " + plan.location);
         if (plan.description) lines.push(plan.description);
         details.textContent = lines.join("\n") || "還沒有填寫其他細節";
@@ -1179,39 +1167,17 @@
         editButton.type = "button";
         editButton.textContent = "Edit";
         editButton.addEventListener("click", async () => {
-          const newTitle = prompt("約會名稱：", plan.title);
-          if (newTitle === null) return;
-          if (!newTitle.trim()) {
-            alert("約會名稱不能空白喔！");
-            return;
-          }
-          const newDate = prompt("日期（YYYY-MM-DD，可留空）：", plan.plan_date || "");
-          if (newDate === null) return;
-          const newTime = prompt("時間（HH:MM，可留空）：", plan.plan_time ? plan.plan_time.slice(0, 5) : "");
-          if (newTime === null) return;
           const newLocation = prompt("地點（可留空）：", plan.location || "");
           if (newLocation === null) return;
+
           const newDescription = prompt("備註（可留空）：", plan.description || "");
           if (newDescription === null) return;
-
-          const dateValue = newDate.trim();
-          const timeValue = newTime.trim();
-          if (dateValue && !/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
-            alert("日期格式請使用 YYYY-MM-DD。");
-            return;
-          }
-          if (timeValue && !/^\d{2}:\\d{2}$/.test(timeValue)) {
-            alert("時間格式請使用 HH:MM。");
-            return;
-          }
 
           editButton.disabled = true;
           const { error: updateError } = await supabaseClient
             .from("date_plans")
             .update({
-              title: newTitle.trim(),
-              plan_date: dateValue || null,
-              plan_time: timeValue || null,
+              title: newLocation.trim() || "約會計畫",
               location: newLocation.trim() || null,
               description: newDescription.trim() || null
             })
@@ -1266,9 +1232,6 @@
         return;
       }
 
-      const title = document.getElementById("planTitle").value.trim();
-      const date = document.getElementById("planDate").value;
-      const time = document.getElementById("planTime").value;
       const location = document.getElementById("planLocation").value.trim();
       const description = document.getElementById("planDescription").value.trim();
 
@@ -1287,9 +1250,7 @@
           .insert({
             couple_id: currentCoupleId,
             user_id: currentUser.id,
-            title,
-            plan_date: date || null,
-            plan_time: time || null,
+            title: location || "約會計畫",
             location: location || null,
             description: description || null
           });

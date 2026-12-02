@@ -1128,7 +1128,7 @@
 
         const title = document.createElement("div");
         title.className = "date-plan-title";
-        title.textContent = (plan.is_completed ? "✓ " : "") + plan.title;
+        title.textContent = (plan.is_completed ? "✓ " : "") + (plan.location || "約會計畫");
 
         const details = document.createElement("div");
         details.className = "date-plan-details";
@@ -1368,12 +1368,13 @@
         const { error: insertError } = await supabaseClient
           .from("memories")
           .insert({
-            couple_id: currentCoupleId,
-            user_id: currentUser.id,
-            title: location || "約會計畫",
-            location: location || null,
-            description: description || null
-          })
+          couple_id: currentCoupleId,
+          user_id: currentUser.id,
+          title: title || null,
+          memory_date: date,
+          description: description || null,
+          storage_path: storagePath
+        });
 
         if (insertError) {
           await supabaseClient.storage

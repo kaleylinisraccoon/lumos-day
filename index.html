@@ -1235,11 +1235,6 @@
       const location = document.getElementById("planLocation").value.trim();
       const description = document.getElementById("planDescription").value.trim();
 
-      if (!title) {
-        datePlanStatus.textContent = "請填寫約會名稱。";
-        return;
-      }
-
       saveDatePlanButton.disabled = true;
       saveDatePlanButton.textContent = "Saving...";
       datePlanStatus.textContent = "正在保存約會計畫";

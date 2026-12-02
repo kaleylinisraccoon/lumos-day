@@ -889,18 +889,27 @@ let expectedNfcUser = null;
       console.log("目前登入帳號：", user.email);
       console.log("目前網址：", window.location.href);
       
-            // 確認登入帳號是否符合感應的 NFC 卡片
-      if (
-        !expectedNfcUser ||
-        user.email?.toLowerCase() !== expectedNfcUser.email.toLowerCase()
-      ) {
-        await supabaseClient.auth.signOut();
-        currentUser = null;
-        currentCoupleId = null;
-        showNfcGate();
-        alert("這張 NFC 卡片不屬於目前登入的帳號，請使用自己的卡片。");
-        return false;
-      }
+// 確認登入帳號是否符合感應的 NFC 卡片
+if (
+  !expectedNfcUser ||
+  user.email?.toLowerCase() !== expectedNfcUser.email.toLowerCase()
+) {
+  const nfcCode = new URLSearchParams(window.location.search).get("nfc");
+
+  const debugMessage =
+    "【NFC 診斷結果】\n\n" +
+    "讀取到的 NFC 代碼：\n" + (nfcCode || "沒有讀取到") + "\n\n" +
+    "NFC 預期帳號：\n" + (expectedNfcUser?.email || "沒有讀取到") + "\n\n" +
+    "目前登入帳號：\n" + (user.email || "沒有讀取到");
+
+  alert(debugMessage);
+
+  await supabaseClient.auth.signOut();
+  currentUser = null;
+  currentCoupleId = null;
+  showNfcGate();
+  return false;
+}
       
       const { data, error } = await supabaseClient
         .from("couple_members")

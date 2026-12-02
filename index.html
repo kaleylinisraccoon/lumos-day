@@ -1859,7 +1859,7 @@ if (
           }
       
           event.currentTarget.reset();
-          status.textContent = "成功增加點數！♡";
+          status.textContent = "成功增加點數！";
       
           await loadMyPoints();
           await loadTransactions();
@@ -1934,7 +1934,7 @@ if (
       
         if (!data || data.length === 0) {
           rewardList.innerHTML =
-            '<div class="empty-memories">還沒有獎勵，一起新增吧 ♡</div>';
+            '<div class="empty-memories">還沒有獎勵，一起新增吧!</div>';
           return;
         }
       
@@ -1959,7 +1959,7 @@ if (
       
           const redeemButton = document.createElement("button");
           redeemButton.type = "button";
-          redeemButton.textContent = "申請兌換 ♡";
+          redeemButton.textContent = "申請兌換";
       
           redeemButton.addEventListener("click", async () => {
             if (!confirm("確定要申請兌換「" + reward.title + "」嗎？")) {
@@ -1979,7 +1979,7 @@ if (
               return;
             }
       
-            alert("已送出兌換申請！等待另一方確認 ♡");
+            alert("已送出兌換申請！等待另一方確認......");
             await loadRedemptions();
           });
       
@@ -2009,7 +2009,7 @@ if (
       
         if (!data || data.length === 0) {
           redemptionList.innerHTML =
-            '<div class="empty-memories">目前沒有兌換申請 ♡</div>';
+            '<div class="empty-memories">目前沒有兌換申請</div>';
           return;
         }
       
@@ -2140,7 +2140,7 @@ if (
       
         if (!data || data.length === 0) {
           transactionList.innerHTML =
-            '<div class="empty-memories">還沒有點數紀錄 ♡</div>';
+            '<div class="empty-memories">還沒有點數紀錄</div>';
           return;
         }
       

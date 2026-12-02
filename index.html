@@ -797,22 +797,39 @@
     const NFC_ACCESS_CODE =
       "Lumos-7f3a9c2e-81d4-4b6f-a205-c9e73d18";
 
-    const nfcGate = document.getElementById("nfcGate");
+    // NFC 雙卡專屬入口
+const NFC_USERS = {
+  "Lumos-Dog-8c42f91a-73bd-4e65-a210-9f6d3b72": {
+    email: "curlydognsleepycat@gmail.com",
+    name: "🐕"
+  },
 
-    function checkNfcAccess() {
-      const params = new URLSearchParams(window.location.search);
-      const code = params.get("nfc");
+  "Lumos-Cat-5e91a7c3-62df-4b80-b419-3a8e6d25": {
+    email: "tomcatu7@gmail.com",
+    name: "🐈"
+  }
+};
 
-      if (code === NFC_ACCESS_CODE) {
-        nfcGate.style.display = "none";
-        return true;
-      }
+let expectedNfcUser = null;
 
-      nfcGate.style.display = "flex";
-      loginScreen.style.display = "none";
-      appScreen.style.display = "none";
-      return false;
+  const nfcGate = document.getElementById("nfcGate");
+
+  function checkNfcAccess() {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("nfc");
+
+    expectedNfcUser = NFC_USERS[code] || null;
+
+    if (expectedNfcUser) {
+      nfcGate.style.display = "none";
+      return true;
     }
+
+    nfcGate.style.display = "flex";
+    loginScreen.style.display = "none";
+    appScreen.style.display = "none";
+    return false;
+  }
     const SUPABASE_URL = "https://lttnbiwyosxaciggphei.supabase.co";
     const SUPABASE_KEY = "sb_publishable_kffwFu-4hfWa3_P0uD1law_crdsSZGb";
 
@@ -867,6 +884,20 @@
     }
 
     async function checkMember(user) {
+
+            // 確認登入帳號是否符合感應的 NFC 卡片
+      if (
+        !expectedNfcUser ||
+        user.email?.toLowerCase() !== expectedNfcUser.email.toLowerCase()
+      ) {
+        await supabaseClient.auth.signOut();
+        currentUser = null;
+        currentCoupleId = null;
+        showNfcGate();
+        alert("這張 NFC 卡片不屬於目前登入的帳號，請使用自己的卡片。");
+        return false;
+      }
+      
       const { data, error } = await supabaseClient
         .from("couple_members")
         .select("couple_id, role")

@@ -978,7 +978,7 @@
               <input id="manualReason" type="text"
                 maxlength="200" placeholder="例如：今天很棒！" required>
         
-              <button class="points-btn" type="submit">Add Points ♡</button>
+              <button class="points-btn" type="submit">Add Points </button>
               <div class="points-status" id="manualPointsStatus"></div>
             </form>
         
@@ -1227,7 +1227,7 @@ if (
       ) + 1;
 
       document.getElementById("days").textContent =
-        days >= 1 ? days + " DAYS ♡" : "COMING SOON ♡";
+        days >= 1 ? days + " DAYS" : "COMING SOON";
     }
 
     function formatDate(dateString) {
@@ -1238,7 +1238,7 @@ if (
     // 載入回憶
     async function loadMemories() {
       memoryGrid.innerHTML =
-        '<div class="empty-memories">正在載入回憶 ♡</div>';
+        '<div class="empty-memories">正在載入回憶 </div>';
 
       const { data, error } = await supabaseClient
         .from("memories")
@@ -1290,7 +1290,7 @@ if (
 
         const title = document.createElement("div");
         title.className = "memory-title";
-        title.textContent = memory.title || "Untitled ♡";
+        title.textContent = memory.title || "Untitled ";
 
         const date = document.createElement("div");
         date.className = "memory-date";
@@ -1772,7 +1772,7 @@ if (
           "發生錯誤：" + error.message;
       } finally {
         uploadMemoryButton.disabled = false;
-        uploadMemoryButton.textContent = "Upload Memory ♡";
+        uploadMemoryButton.textContent = "Upload Memory ";
       }
     });
 
@@ -2202,7 +2202,7 @@ if (
         loginMessage.textContent = "連線發生問題，請稍後再試。";
       } finally {
         loginButton.disabled = false;
-        loginButton.textContent = "Login ♡";
+        loginButton.textContent = "Login ";
       }
     });
 

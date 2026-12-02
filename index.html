@@ -808,51 +808,51 @@
 
     <main>
       <div id="homePage" class="app-page active">
-      <section class="hero">
-        <div class="paw">🐾</div>
-        <h2>月が綺麗ですね。</h2>
-        <p>一週年特輯</p>
+        <section class="hero">
+          <div class="paw">🐾</div>
+          <h2>月が綺麗ですね。</h2>
+          <p>一週年特輯</p>
+        </section>
+
+        <section class="anniversary">
+          <div class="label">OUR LOVE DAYS</div>
+          <div id="days">🎏</div>
+          <div class="date">Since December 21, 2025</div>
+          <p class="love-message">
+            一年啦！一年啦！明年就兩年啦！
+          </p>
+        </section>
+
+      <section class="menu">
+        <a class="item" href="#" data-page="memoriesSection">
+          <span class="emoji">📷</span>
+          <strong>Fur Memories</strong>
+          <small>毛毛相簿</small>
+        </a>
+      
+        <a class="item" href="#" data-page="lettersSection">
+          <span class="emoji">💌</span>
+          <strong>Do you copy?</strong>
+          <small>留言區</small>
+        </a>
+      
+        <a class="item" href="#" data-page="datesSection">
+          <span class="emoji">🗓️</span>
+          <strong>Where are we going?</strong>
+          <small>去哪裡?</small>
+        </a>
+      
+        <a class="item" href="#" data-page="rewardsSection">
+          <span class="emoji">🎟️</span>
+          <strong>Good Turns!</strong>
+          <small>好寶寶集點卡</small>
+        </a>
       </section>
+      </div> <!-- homePage 到這裡結束 -->
 
-      <section class="anniversary">
-        <div class="label">OUR LOVE DAYS</div>
-        <div id="days"></div>
-        <div class="date">Since December 21, 2025</div>
-        <p class="love-message">
-          一年啦！一年啦！明年就兩年啦！
-        </p>
-      </section>
-
-    <section class="menu">
-      <a class="item" href="#" data-page="memoriesSection">
-        <span class="emoji">📷</span>
-        <strong>Fur Memories</strong>
-        <small>毛毛相簿</small>
-      </a>
-    
-      <a class="item" href="#" data-page="lettersSection">
-        <span class="emoji">💌</span>
-        <strong>Do you copy?</strong>
-        <small>留言區</small>
-      </a>
-    
-      <a class="item" href="#" data-page="datesSection">
-        <span class="emoji">🗓️</span>
-        <strong>Where are we going?</strong>
-        <small>去哪裡?</small>
-      </a>
-    
-      <a class="item" href="#" data-page="rewardsSection">
-        <span class="emoji">🎟️</span>
-        <strong>Good Turns!</strong>
-        <small>好寶寶集點卡</small>
-      </a>
-    </section>
-
-              <!-- Fur Memories 頁面 -->
+ <!-- Fur Memories 頁面 -->
       <div id="memoriesPage" class="app-page">
         <button class="back-home-btn" data-home>← 返回首頁</button>
-        
                 <!-- 相簿 -->
           <section id="memoriesSection">
             <div class="section-heading">
@@ -889,7 +889,7 @@
           </section>
         </div>
         
-        <!-- Love Letters 頁面 -->
+<!-- Love Letters 頁面 -->
         <div id="lettersPage" class="app-page">
           <button class="back-home-btn" data-home>← 返回首頁</button>
                 <!-- Love Letters 留言板 -->
@@ -924,98 +924,98 @@
       <!-- Date Plans 頁面 -->
       <div id="datesPage" class="app-page">
         <button class="back-home-btn" data-home>← 返回首頁</button>
-        <!-- Date Plans 約會計畫 -->
-        <section id="datesSection">
-          <div class="section-heading">
-            <h2>🗓️ Where are we going?</h2>
-            <p>要去哪?</p>
-          </div>
-  
-          <form class="memory-form" id="datePlanForm">
-            <label for="planLocation">地點 *</label>
-            <input id="planLocation" type="text" maxlength="200"
-              placeholder="例如：台南美術館">
-  
-            <label for="planDescription">備註</label>
-            <textarea id="planDescription" maxlength="2000"
-              placeholder="想做什麼、要帶的東西、推薦的餐點......"></textarea>
-  
-            <button class="upload-btn" id="saveDatePlanButton" type="submit">
-              Save Plan
-            </button>
-            <div id="datePlanStatus" role="status"></div>
-          </form>
-  
-          <div id="datePlanList" class="date-plan-list">
-            <div class="empty-memories">Loading......</div>
-          </div>
-        </section>
-      </div>
+       <!-- Date Plans 約會計畫 -->
+          <section id="datesSection">
+            <div class="section-heading">
+              <h2>🗓️ Where are we going?</h2>
+              <p>要去哪?</p>
+            </div>
+    
+            <form class="memory-form" id="datePlanForm">
+              <label for="planLocation">地點 *</label>
+              <input id="planLocation" type="text" maxlength="200"
+                placeholder="例如：台南美術館">
+    
+              <label for="planDescription">備註</label>
+              <textarea id="planDescription" maxlength="2000"
+                placeholder="想做什麼、要帶的東西、推薦的餐點......"></textarea>
+    
+              <button class="upload-btn" id="saveDatePlanButton" type="submit">
+                Save Plan
+              </button>
+              <div id="datePlanStatus" role="status"></div>
+            </form>
+    
+            <div id="datePlanList" class="date-plan-list">
+              <div class="empty-memories">Loading......</div>
+            </div>
+          </section>
+        </div>
       
       <!-- Good Turns 頁面 -->
       <div id="rewardsPage" class="app-page">
         <button class="back-home-btn" data-home>← 返回首頁</button>
       
-        <section id="rewardsSection">
-          <div class="section-heading">
-            <h2>🎟️ Good Turns!</h2>
-            <p>好寶寶集點卡 ♡</p>
-          </div>
-      
-          <div class="points-panel">
-            <div>MY POINTS</div>
-            <div class="points-number" id="myPoints">0</div>
-            <div>POINTS ♡</div>
-          </div>
-      
-          <form class="points-form" id="manualPointsForm">
-            <h3>✨ 新增點數</h3>
-      
-            <label for="manualPoints">增加幾點？</label>
-            <input id="manualPoints" type="number"
-              min="1" max="10000" required>
-      
-            <label for="manualReason">原因</label>
-            <input id="manualReason" type="text"
-              maxlength="200" placeholder="例如：今天很乖！" required>
-      
-            <button class="points-btn" type="submit">Add Points ♡</button>
-            <div class="points-status" id="manualPointsStatus"></div>
-          </form>
-      
-          <form class="points-form" id="rewardForm">
-            <h3>🎁 新增獎勵</h3>
-      
-            <label for="rewardTitle">獎勵名稱</label>
-            <input id="rewardTitle" type="text"
-              maxlength="100" placeholder="例如：一頓大餐" required>
-      
-            <label for="rewardDescription">獎勵說明</label>
-            <textarea id="rewardDescription"
-              maxlength="500" placeholder="想要兌換什麼？"></textarea>
-      
-            <label for="rewardCost">需要幾點？</label>
-            <input id="rewardCost" type="number"
-              min="1" max="100000" required>
-      
-            <button class="points-btn" type="submit">Create Reward ♡</button>
-            <div class="points-status" id="rewardFormStatus"></div>
-          </form>
-      
-          <div class="points-subheading">🎁 獎勵清單</div>
-          <div id="rewardList">
-            <div class="empty-memories">Loading......</div>
-          </div>
-      
-          <div class="points-subheading">💌 待確認的兌換</div>
-          <div id="redemptionList">
-            <div class="empty-memories">Loading......</div>
-          </div>
-      
-          <div class="points-subheading">📖 點數紀錄</div>
-          <div id="transactionList">
-            <div class="empty-memories">Loading......</div>
-          </div>
+          <section id="rewardsSection">
+            <div class="section-heading">
+              <h2>🎟️ Good Turns!</h2>
+              <p>好寶寶集點卡</p>
+            </div>
+        
+            <div class="points-panel">
+              <div>MY POINTS</div>
+              <div class="points-number" id="myPoints">0</div>
+              <div>POINTS</div>
+            </div>
+        
+            <form class="points-form" id="manualPointsForm">
+              <h3>🎟️新增點數</h3>
+        
+              <label for="manualPoints">增加幾點？</label>
+              <input id="manualPoints" type="number"
+                min="1" max="10000" required>
+        
+              <label for="manualReason">原因</label>
+              <input id="manualReason" type="text"
+                maxlength="200" placeholder="例如：今天很棒！" required>
+        
+              <button class="points-btn" type="submit">Add Points ♡</button>
+              <div class="points-status" id="manualPointsStatus"></div>
+            </form>
+        
+            <form class="points-form" id="rewardForm">
+              <h3>🎁Bonus獎勵</h3>
+        
+              <label for="rewardTitle">獎勵名稱</label>
+              <input id="rewardTitle" type="text"
+                maxlength="100" placeholder="例如：吃頓好的" required>
+        
+              <label for="rewardDescription">獎勵說明</label>
+              <textarea id="rewardDescription"
+                maxlength="500" placeholder="許願池🫧"></textarea>
+        
+              <label for="rewardCost">需要幾點？</label>
+              <input id="rewardCost" type="number"
+                min="1" max="100000" required>
+        
+              <button class="points-btn" type="submit">Create Reward</button>
+              <div class="points-status" id="rewardFormStatus"></div>
+            </form>
+        
+            <div class="points-subheading">🎁獎勵清單</div>
+            <div id="rewardList">
+              <div class="empty-memories">Loading......</div>
+            </div>
+        
+            <div class="points-subheading">💌 待確認的兌換</div>
+            <div id="redemptionList">
+              <div class="empty-memories">Loading......</div>
+            </div>
+        
+            <div class="points-subheading">📖 點數紀錄</div>
+            <div id="transactionList">
+              <div class="empty-memories">Loading......</div>
+            </div>
         </section>
       </div>
       

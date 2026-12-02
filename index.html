@@ -734,9 +734,19 @@
         </div>
 
         <form class="memory-form" id="datePlanForm">
-          <label for="planTitle">想去的地方 *</label>
+          <label for="planTitle">約會名稱 *</label>
           <input id="planTitle" type="text" maxlength="100"
-            placeholder="例如：OO餐廳、XX活動......" required>
+            placeholder="例如：吃飯、看電影、去海邊......" required>
+
+          <label for="planDate">日期</label>
+          <input id="planDate" type="date">
+
+          <label for="planTime">時間</label>
+          <input id="planTime" type="time">
+
+          <label for="planLocation">地點</label>
+          <input id="planLocation" type="text" maxlength="200"
+            placeholder="例如：台南美術館">
 
           <label for="planDescription">備註</label>
           <textarea id="planDescription" maxlength="2000"
@@ -1096,7 +1106,7 @@
 
     async function loadDatePlans() {
       datePlanList.innerHTML =
-        '<div class="empty-memories">正在載入約會計畫 ♡</div>';
+        '<div class="empty-memories">正在載入約會計畫</div>';
 
       const { data, error } = await supabaseClient
         .from("date_plans")
@@ -1115,7 +1125,7 @@
 
       if (!data || data.length === 0) {
         datePlanList.innerHTML =
-          '<div class="empty-memories">還沒有約會計畫，一起安排第一次約會吧 ♡</div>';
+          '<div class="empty-memories">還沒有約會計畫，一起安排第一次約會吧</div>';
         return;
       }
 
@@ -1128,7 +1138,7 @@
 
         const title = document.createElement("div");
         title.className = "date-plan-title";
-        title.textContent = (plan.is_completed ? "✓ " : "♡ ") + plan.title;
+        title.textContent = (plan.is_completed ? "✓ " : "") + plan.title;
 
         const details = document.createElement("div");
         details.className = "date-plan-details";
@@ -1186,11 +1196,11 @@
 
           const dateValue = newDate.trim();
           const timeValue = newTime.trim();
-          if (dateValue && !/^\\d{4}-\\d{2}-\\d{2}$/.test(dateValue)) {
+          if (dateValue && !/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
             alert("日期格式請使用 YYYY-MM-DD。");
             return;
           }
-          if (timeValue && !/^\\d{2}:\\d{2}$/.test(timeValue)) {
+          if (timeValue && !/^\d{2}:\\d{2}$/.test(timeValue)) {
             alert("時間格式請使用 HH:MM。");
             return;
           }
@@ -1269,7 +1279,7 @@
 
       saveDatePlanButton.disabled = true;
       saveDatePlanButton.textContent = "Saving...";
-      datePlanStatus.textContent = "正在保存約會計畫 ♡";
+      datePlanStatus.textContent = "正在保存約會計畫";
 
       try {
         const { error } = await supabaseClient
@@ -1290,13 +1300,13 @@
         }
 
         datePlanForm.reset();
-        datePlanStatus.textContent = "約會計畫已保存！♡";
+        datePlanStatus.textContent = "約會計畫已保存！";
         await loadDatePlans();
       } catch (error) {
         datePlanStatus.textContent = "發生錯誤：" + error.message;
       } finally {
         saveDatePlanButton.disabled = false;
-        saveDatePlanButton.textContent = "Save Our Plan ♡";
+        saveDatePlanButton.textContent = "Save Plan";
       }
     });
 

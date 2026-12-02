@@ -849,113 +849,107 @@
       </a>
     </section>
 
-      <!-- 相簿 -->
-      <section id="memoriesSection">
-        <div class="section-heading">
-          <h2>📷 Fur Memories</h2>
-        </div>
-
-        <form class="memory-form" id="memoryForm">
-
-          <label for="memoryPhoto">Photo</label>
-          <input id="memoryPhoto" type="file"
-            accept="image/*" required>
-
-          <label for="memoryTitle">Title</label>
-          <input id="memoryTitle" type="text"
-            placeholder="去年的今天" maxlength="100">
-
-          <label for="memoryDate">Date</label>
-          <input id="memoryDate" type="date" required>
-
-          <label for="memoryDescription">照片描述</label>
-          <textarea id="memoryDescription" placeholder="記錄這一天的小故事..."></textarea>
-
-          <button class="upload-btn" id="uploadMemoryButton"
-            type="submit">
-            Upload Memory
-          </button>
-
-          <div id="memoryMessage" role="status"></div>
-        </form>
-
-        <div class="memory-grid" id="memoryGrid">
-          <div class="empty-memories">Loading......</div>
-        </div>
-      </section>
-
-
-      <!-- Love Letters 留言板 -->
-      <section id="lettersSection">
-        <div class="section-heading">
-          <h2>Do you copy?</h2>
-          <p>收到請回答</p>
-        </div>
-
-        <form class="memory-form" id="messageForm">
-          <label for="messageContent">訊息欄</label>
-          <textarea
-            id="messageContent"
-            placeholder="你要說啥?"
-            maxlength="2000"
-            required
-          ></textarea>
-
-          <button class="upload-btn" id="sendMessageButton" type="submit">
-            Send
-          </button>
-
-          <div id="messageStatus" role="status"></div>
-        </form>
-
-        <div id="messageList" class="message-list">
-          <div class="empty-memories">Loading......</div>
-        </div>
-      </section>
-
-
-      <!-- Date Plans 約會計畫 -->
-      <section id="datesSection">
-        <div class="section-heading">
-          <h2>🗓️ Where are we going?</h2>
-          <p>要去哪?</p>
-        </div>
-
-        <form class="memory-form" id="datePlanForm">
-          <label for="planLocation">地點 *</label>
-          <input id="planLocation" type="text" maxlength="200"
-            placeholder="例如：台南美術館">
-
-          <label for="planDescription">備註</label>
-          <textarea id="planDescription" maxlength="2000"
-            placeholder="想做什麼、要帶的東西、推薦的餐點......"></textarea>
-
-          <button class="upload-btn" id="saveDatePlanButton" type="submit">
-            Save Plan
-          </button>
-          <div id="datePlanStatus" role="status"></div>
-        </form>
-
-        <div id="datePlanList" class="date-plan-list">
-          <div class="empty-memories">Loading......</div>
-        </div>
-      </section>
-        
-      </div>
-
               <!-- Fur Memories 頁面 -->
       <div id="memoriesPage" class="app-page">
         <button class="back-home-btn" data-home>← 返回首頁</button>
-      </div>
-      
-      <!-- Love Letters 頁面 -->
-      <div id="lettersPage" class="app-page">
-        <button class="back-home-btn" data-home>← 返回首頁</button>
+        
+                <!-- 相簿 -->
+          <section id="memoriesSection">
+            <div class="section-heading">
+              <h2>📷 Fur Memories</h2>
+            </div>
+    
+            <form class="memory-form" id="memoryForm">
+    
+              <label for="memoryPhoto">Photo</label>
+              <input id="memoryPhoto" type="file"
+                accept="image/*" required>
+    
+              <label for="memoryTitle">Title</label>
+              <input id="memoryTitle" type="text"
+                placeholder="去年的今天" maxlength="100">
+    
+              <label for="memoryDate">Date</label>
+              <input id="memoryDate" type="date" required>
+    
+              <label for="memoryDescription">照片描述</label>
+              <textarea id="memoryDescription" placeholder="記錄這一天的小故事..."></textarea>
+    
+              <button class="upload-btn" id="uploadMemoryButton"
+                type="submit">
+                Upload Memory
+              </button>
+    
+              <div id="memoryMessage" role="status"></div>
+            </form>
+    
+            <div class="memory-grid" id="memoryGrid">
+              <div class="empty-memories">Loading......</div>
+            </div>
+          </section>
+        </div>
+        
+        <!-- Love Letters 頁面 -->
+        <div id="lettersPage" class="app-page">
+          <button class="back-home-btn" data-home>← 返回首頁</button>
+                <!-- Love Letters 留言板 -->
+        <section id="lettersSection">
+          <div class="section-heading">
+            <h2>Do you copy?</h2>
+            <p>收到請回答</p>
+          </div>
+  
+          <form class="memory-form" id="messageForm">
+            <label for="messageContent">訊息欄</label>
+            <textarea
+              id="messageContent"
+              placeholder="你要說啥?"
+              maxlength="2000"
+              required
+            ></textarea>
+  
+            <button class="upload-btn" id="sendMessageButton" type="submit">
+              Send
+            </button>
+  
+            <div id="messageStatus" role="status"></div>
+          </form>
+  
+          <div id="messageList" class="message-list">
+            <div class="empty-memories">Loading......</div>
+          </div>
+        </section>
       </div>
       
       <!-- Date Plans 頁面 -->
       <div id="datesPage" class="app-page">
         <button class="back-home-btn" data-home>← 返回首頁</button>
+        <!-- Date Plans 約會計畫 -->
+        <section id="datesSection">
+          <div class="section-heading">
+            <h2>🗓️ Where are we going?</h2>
+            <p>要去哪?</p>
+          </div>
+  
+          <form class="memory-form" id="datePlanForm">
+            <label for="planLocation">地點 *</label>
+            <input id="planLocation" type="text" maxlength="200"
+              placeholder="例如：台南美術館">
+  
+            <label for="planDescription">備註</label>
+            <textarea id="planDescription" maxlength="2000"
+              placeholder="想做什麼、要帶的東西、推薦的餐點......"></textarea>
+  
+            <button class="upload-btn" id="saveDatePlanButton" type="submit">
+              Save Plan
+            </button>
+            <div id="datePlanStatus" role="status"></div>
+          </form>
+  
+          <div id="datePlanList" class="date-plan-list">
+            <div class="empty-memories">Loading......</div>
+          </div>
+        </section>
       </div>
       
       <!-- Good Turns 頁面 -->
@@ -1107,6 +1101,41 @@ let expectedNfcUser = null;
     let currentUser = null;
     let currentCoupleId = null;
 
+        // 功能頁切換
+    const pageMap = {
+      memoriesSection: "memoriesPage",
+      lettersSection: "lettersPage",
+      datesSection: "datesPage",
+      rewardsSection: "rewardsPage"
+    };
+    
+    function showPage(pageId) {
+      document.querySelectorAll(".app-page").forEach(page => {
+        page.classList.remove("active");
+      });
+    
+      const targetId = pageMap[pageId];
+    
+      if (targetId) {
+        document.getElementById(targetId).classList.add("active");
+      } else {
+        document.getElementById("homePage").classList.add("active");
+      }
+    
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    
+    document.querySelectorAll(".menu .item").forEach(item => {
+      item.addEventListener("click", event => {
+        event.preventDefault();
+        showPage(item.dataset.page);
+      });
+    });
+    
+    document.querySelectorAll("[data-home]").forEach(button => {
+      button.addEventListener("click", () => showPage("home"));
+    });
+
     function showLogin(message = "") {
       loginScreen.style.display = "flex";
       appScreen.style.display = "none";
@@ -1181,6 +1210,8 @@ if (
       await loadMemories();
       await loadMessages();
       await loadDatePlans();
+      await loadGoodTurns();
+      showPage("home");
 
       return true;
     }
@@ -1746,6 +1777,404 @@ if (
       }
     });
 
+      // ==============================
+      // Good Turns! 好寶寶集點卡
+      // ==============================
+      
+      const myPoints = document.getElementById("myPoints");
+      const rewardList = document.getElementById("rewardList");
+      const redemptionList = document.getElementById("redemptionList");
+      const transactionList = document.getElementById("transactionList");
+      
+      async function loadGoodTurns() {
+        await loadMyPoints();
+        await loadRewards();
+        await loadRedemptions();
+        await loadTransactions();
+      }
+      
+      // 目前登入者的點數餘額
+      async function loadMyPoints() {
+        const { data, error } = await supabaseClient
+          .from("point_transactions")
+          .select("points_delta")
+          .eq("couple_id", currentCoupleId)
+          .eq("user_id", currentUser.id);
+      
+        if (error) {
+          console.error("Points loading error:", error);
+          myPoints.textContent = "載入失敗";
+          return;
+        }
+      
+        const total = (data || []).reduce(
+          (sum, item) => sum + Number(item.points_delta),
+          0
+        );
+      
+        myPoints.textContent = total;
+      }
+      
+      // 手動新增點數
+      document.getElementById("manualPointsForm")
+        .addEventListener("submit", async event => {
+          event.preventDefault();
+      
+          const points = Number(
+            document.getElementById("manualPoints").value
+          );
+      
+          const reason = document.getElementById("manualReason")
+            .value.trim();
+      
+          const status = document.getElementById("manualPointsStatus");
+          const button = event.currentTarget.querySelector("button");
+      
+          if (!Number.isInteger(points) || points < 1 || points > 10000) {
+            status.textContent = "請輸入 1～10000 之間的整數。";
+            return;
+          }
+      
+          if (!reason) {
+            status.textContent = "請填寫加點原因。";
+            return;
+          }
+      
+          button.disabled = true;
+          status.textContent = "正在新增點數……";
+      
+          const { error } = await supabaseClient.rpc(
+            "add_manual_points",
+            {
+              target_couple_id: currentCoupleId,
+              points: points,
+              point_reason: reason
+            }
+          );
+      
+          button.disabled = false;
+      
+          if (error) {
+            status.textContent = "新增失敗：" + error.message;
+            return;
+          }
+      
+          event.currentTarget.reset();
+          status.textContent = "成功增加點數！♡";
+      
+          await loadMyPoints();
+          await loadTransactions();
+        });
+      
+      // 新增獎勵
+      document.getElementById("rewardForm")
+        .addEventListener("submit", async event => {
+          event.preventDefault();
+      
+          const title = document.getElementById("rewardTitle")
+            .value.trim();
+      
+          const description = document.getElementById("rewardDescription")
+            .value.trim();
+      
+          const pointsCost = Number(
+            document.getElementById("rewardCost").value
+          );
+      
+          const status = document.getElementById("rewardFormStatus");
+          const button = event.currentTarget.querySelector("button");
+      
+          if (!title || !Number.isInteger(pointsCost) ||
+              pointsCost < 1 || pointsCost > 100000) {
+            status.textContent = "請檢查獎勵名稱與點數。";
+            return;
+          }
+      
+          button.disabled = true;
+          status.textContent = "正在新增獎勵……";
+      
+          const { error } = await supabaseClient
+            .from("rewards")
+            .insert({
+              couple_id: currentCoupleId,
+              created_by: currentUser.id,
+              title: title,
+              description: description || null,
+              points_cost: pointsCost
+            });
+      
+          button.disabled = false;
+      
+          if (error) {
+            status.textContent = "新增失敗：" + error.message;
+            return;
+          }
+      
+          event.currentTarget.reset();
+          status.textContent = "獎勵新增成功！";
+      
+          await loadRewards();
+        });
+      
+      // 載入獎勵
+      async function loadRewards() {
+        rewardList.innerHTML =
+          '<div class="empty-memories">正在載入獎勵……</div>';
+      
+        const { data, error } = await supabaseClient
+          .from("rewards")
+          .select("*")
+          .eq("couple_id", currentCoupleId)
+          .eq("is_active", true)
+          .order("created_at", { ascending: false });
+      
+        if (error) {
+          rewardList.textContent = "載入失敗：" + error.message;
+          return;
+        }
+      
+        if (!data || data.length === 0) {
+          rewardList.innerHTML =
+            '<div class="empty-memories">還沒有獎勵，一起新增吧 ♡</div>';
+          return;
+        }
+      
+        rewardList.innerHTML = "";
+      
+        for (const reward of data) {
+          const card = document.createElement("article");
+          card.className = "reward-card";
+      
+          const title = document.createElement("div");
+          title.className = "reward-title";
+          title.textContent = reward.title;
+      
+          const details = document.createElement("div");
+          details.className = "reward-details";
+          details.textContent =
+            (reward.description || "沒有其他說明") +
+            "\n需要點數：" + reward.points_cost + " 點";
+      
+          const actions = document.createElement("div");
+          actions.className = "reward-actions";
+      
+          const redeemButton = document.createElement("button");
+          redeemButton.type = "button";
+          redeemButton.textContent = "申請兌換 ♡";
+      
+          redeemButton.addEventListener("click", async () => {
+            if (!confirm("確定要申請兌換「" + reward.title + "」嗎？")) {
+              return;
+            }
+      
+            redeemButton.disabled = true;
+      
+            const { error } = await supabaseClient.rpc(
+              "request_reward_redemption",
+              { target_reward_id: reward.id }
+            );
+      
+            if (error) {
+              alert("申請失敗：" + error.message);
+              redeemButton.disabled = false;
+              return;
+            }
+      
+            alert("已送出兌換申請！等待另一方確認 ♡");
+            await loadRedemptions();
+          });
+      
+          actions.appendChild(redeemButton);
+          card.appendChild(title);
+          card.appendChild(details);
+          card.appendChild(actions);
+          rewardList.appendChild(card);
+        }
+      }
+      
+      // 載入兌換申請
+      async function loadRedemptions() {
+        redemptionList.innerHTML =
+          '<div class="empty-memories">正在載入兌換申請……</div>';
+      
+        const { data, error } = await supabaseClient
+          .from("reward_redemptions")
+          .select("*")
+          .eq("couple_id", currentCoupleId)
+          .order("created_at", { ascending: false });
+      
+        if (error) {
+          redemptionList.textContent = "載入失敗：" + error.message;
+          return;
+        }
+      
+        if (!data || data.length === 0) {
+          redemptionList.innerHTML =
+            '<div class="empty-memories">目前沒有兌換申請 ♡</div>';
+          return;
+        }
+      
+        redemptionList.innerHTML = "";
+      
+        // 取得獎勵名稱
+        const rewardIds = [...new Set(data.map(item => item.reward_id))];
+      
+        const { data: rewards } = await supabaseClient
+          .from("rewards")
+          .select("id, title")
+          .in("id", rewardIds);
+      
+        const rewardNames = {};
+        (rewards || []).forEach(reward => {
+          rewardNames[reward.id] = reward.title;
+        });
+      
+        for (const redemption of data) {
+          const card = document.createElement("article");
+          card.className = "redemption-card";
+      
+          const title = document.createElement("div");
+          title.className = "reward-title";
+          title.textContent =
+            rewardNames[redemption.reward_id] || "獎勵";
+      
+          const details = document.createElement("div");
+          details.className = "reward-details";
+      
+          const statusText = {
+            pending: "等待另一方確認",
+            approved: "已確認兌換",
+            rejected: "已拒絕"
+          };
+      
+          details.textContent =
+            "需要點數：" + redemption.points_cost +
+            "\n狀態：" + (statusText[redemption.status] || redemption.status);
+      
+          card.appendChild(title);
+          card.appendChild(details);
+      
+          // 只有另一方可以審核
+          if (
+            redemption.status === "pending" &&
+            redemption.requester_id !== currentUser.id
+          ) {
+            const actions = document.createElement("div");
+            actions.className = "reward-actions";
+      
+            const approveButton = document.createElement("button");
+            approveButton.type = "button";
+            approveButton.textContent = "確認兌換";
+      
+            approveButton.addEventListener("click", async () => {
+              if (!confirm("確認兌換？確認後會扣除對方點數。")) {
+                return;
+              }
+      
+              approveButton.disabled = true;
+      
+              const { error } = await supabaseClient.rpc(
+                "approve_reward_redemption",
+                { target_redemption_id: redemption.id }
+              );
+      
+              if (error) {
+                alert("確認失敗：" + error.message);
+                approveButton.disabled = false;
+                return;
+              }
+      
+              alert("已確認兌換，點數已扣除！");
+              await loadGoodTurns();
+            });
+      
+            const rejectButton = document.createElement("button");
+            rejectButton.type = "button";
+            rejectButton.textContent = "拒絕";
+      
+            rejectButton.addEventListener("click", async () => {
+              if (!confirm("確定拒絕這次兌換申請嗎？")) {
+                return;
+              }
+      
+              rejectButton.disabled = true;
+      
+              const { error } = await supabaseClient.rpc(
+                "reject_reward_redemption",
+                { target_redemption_id: redemption.id }
+              );
+      
+              if (error) {
+                alert("拒絕失敗：" + error.message);
+                rejectButton.disabled = false;
+                return;
+              }
+      
+              await loadRedemptions();
+            });
+      
+            actions.appendChild(approveButton);
+            actions.appendChild(rejectButton);
+            card.appendChild(actions);
+          }
+      
+          redemptionList.appendChild(card);
+        }
+      }
+      
+      // 點數紀錄
+      async function loadTransactions() {
+        transactionList.innerHTML =
+          '<div class="empty-memories">正在載入點數紀錄……</div>';
+      
+        const { data, error } = await supabaseClient
+          .from("point_transactions")
+          .select("*")
+          .eq("couple_id", currentCoupleId)
+          .eq("user_id", currentUser.id)
+          .order("created_at", { ascending: false });
+      
+        if (error) {
+          transactionList.textContent = "載入失敗：" + error.message;
+          return;
+        }
+      
+        if (!data || data.length === 0) {
+          transactionList.innerHTML =
+            '<div class="empty-memories">還沒有點數紀錄 ♡</div>';
+          return;
+        }
+      
+        transactionList.innerHTML = "";
+      
+        for (const item of data) {
+          const card = document.createElement("article");
+          card.className = "transaction-card";
+      
+          const details = document.createElement("div");
+          details.className = "transaction-details";
+      
+          const amount = Number(item.points_delta);
+          const amountText = document.createElement("span");
+          amountText.className =
+            amount >= 0 ? "points-positive" : "points-negative";
+          amountText.textContent =
+            (amount > 0 ? "+" : "") + amount + " 點";
+      
+          const reason = document.createElement("div");
+          reason.textContent = item.reason || "點數異動";
+      
+          const time = document.createElement("div");
+          time.textContent = new Date(item.created_at).toLocaleString("zh-TW");
+      
+          details.appendChild(amountText);
+          details.appendChild(reason);
+          details.appendChild(time);
+          card.appendChild(details);
+          transactionList.appendChild(card);
+        }
+      }
+    
     // 登入
     loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();

@@ -1029,7 +1029,7 @@
 
         const author = document.createElement("span");
         author.className = "message-author";
-        author.textContent = isMine ? "🐈我" : "🐕對方";
+        author.textContent = isMine ? "🐕我" : "🐈對方";
 
         const time = document.createElement("span");
         time.textContent = new Date(message.created_at).toLocaleString(

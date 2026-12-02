@@ -851,6 +851,15 @@
       loginMessage.textContent = message;
     }
 
+    function showNfcGate() {
+    // 清除網址中的 NFC 通關碼
+       window.history.replaceState(null, "", window.location.pathname);
+
+        nfcGate.style.display = "flex";
+        loginScreen.style.display = "none";
+        appScreen.style.display = "none";
+    }
+
     function showHome(email) {
       loginScreen.style.display = "none";
       appScreen.style.display = "block";
@@ -1484,7 +1493,7 @@
       if (event === "SIGNED_OUT") {
         currentUser = null;
         currentCoupleId = null;
-        showLogin();
+        showNfcGate();
       }
     });
 
@@ -1501,7 +1510,7 @@
 
         currentUser = null;
         currentCoupleId = null;
-        showLogin();
+        showNfcGate();
       });
 
     // 初始化

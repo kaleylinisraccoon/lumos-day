@@ -584,6 +584,167 @@
       .memory-grid { gap: 10px; }
       .memory-content { padding: 10px; }
     }
+
+      /* 功能頁切換 */
+.app-page {
+  display: none;
+}
+
+.app-page.active {
+  display: block;
+}
+
+.back-home-btn {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--white);
+  color: var(--deep-purple);
+  font-weight: 800;
+}
+
+.back-home-btn:hover {
+  background: var(--lavender);
+}
+
+/* Good Turns */
+#rewardsSection {
+  width: calc(100% - 30px);
+  max-width: 650px;
+  margin: 45px auto;
+  padding: 25px 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+}
+
+.points-panel {
+  padding: 22px;
+  margin-bottom: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #EEE8F8, #F6F1FA);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.points-number {
+  color: var(--purple);
+  font-size: 42px;
+  font-weight: 900;
+}
+
+.points-form {
+  padding: 18px;
+  margin-top: 18px;
+  background: #FBF9FD;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.points-form label {
+  display: block;
+  margin: 13px 0 6px;
+  color: var(--deep-purple);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.points-form input,
+.points-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  color: var(--text);
+}
+
+.points-form textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.points-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--purple);
+  color: white;
+  font-weight: 800;
+}
+
+.reward-card,
+.transaction-card,
+.redemption-card {
+  padding: 16px;
+  margin-top: 12px;
+  background: #FBF9FD;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.reward-title {
+  color: var(--deep-purple);
+  font-weight: 900;
+  font-size: 15px;
+}
+
+.reward-details,
+.transaction-details {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.reward-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.reward-actions button {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: var(--deep-purple);
+  font-size: 12px;
+}
+
+.points-status {
+  margin-top: 12px;
+  color: var(--deep-purple);
+  font-size: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.points-subheading {
+  margin-top: 28px;
+  color: var(--deep-purple);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.points-positive {
+  color: #6B9C82;
+  font-weight: 900;
+}
+
+.points-negative {
+  color: #B56F87;
+  font-weight: 900;
+}
+    
   </style>
 </head>
 
@@ -646,6 +807,7 @@
     </header>
 
     <main>
+      <div id="homePage" class="app-page active">
       <section class="hero">
         <div class="paw">🐾</div>
         <h2>月が綺麗ですね。</h2>
@@ -661,31 +823,31 @@
         </p>
       </section>
 
-      <section class="menu">
-        <a class="item" href="#memoriesSection">
-          <span class="emoji">📷</span>
-          <strong>Fur Memories</strong>
-          <small>毛毛相簿</small>
-        </a>
-
-        <a class="item" href="#lettersSection">
-          <span class="emoji">💌</span>
-          <strong>Do you copy?</strong>
-          <small>留言區</small>
-        </a>
-
-        <a class="item" href="#datesSection">
-          <span class="emoji">🗓️</span>
-          <strong>Where are we going?</strong>
-          <small>去哪裡?</small>
-        </a>
-
-        <a class="item" href="#rewards">
-          <span class="emoji">🎟️</span>
-          <strong>Good Turns!</strong>
-          <small>好寶寶集點卡</small>
-        </a>
-      </section>
+    <section class="menu">
+      <a class="item" href="#" data-page="memoriesSection">
+        <span class="emoji">📷</span>
+        <strong>Fur Memories</strong>
+        <small>毛毛相簿</small>
+      </a>
+    
+      <a class="item" href="#" data-page="lettersSection">
+        <span class="emoji">💌</span>
+        <strong>Do you copy?</strong>
+        <small>留言區</small>
+      </a>
+    
+      <a class="item" href="#" data-page="datesSection">
+        <span class="emoji">🗓️</span>
+        <strong>Where are we going?</strong>
+        <small>去哪裡?</small>
+      </a>
+    
+      <a class="item" href="#" data-page="rewardsSection">
+        <span class="emoji">🎟️</span>
+        <strong>Good Turns!</strong>
+        <small>好寶寶集點卡</small>
+      </a>
+    </section>
 
       <!-- 相簿 -->
       <section id="memoriesSection">
@@ -778,7 +940,91 @@
           <div class="empty-memories">Loading......</div>
         </div>
       </section>
+        
+      </div>
 
+              <!-- Fur Memories 頁面 -->
+      <div id="memoriesPage" class="app-page">
+        <button class="back-home-btn" data-home>← 返回首頁</button>
+      </div>
+      
+      <!-- Love Letters 頁面 -->
+      <div id="lettersPage" class="app-page">
+        <button class="back-home-btn" data-home>← 返回首頁</button>
+      </div>
+      
+      <!-- Date Plans 頁面 -->
+      <div id="datesPage" class="app-page">
+        <button class="back-home-btn" data-home>← 返回首頁</button>
+      </div>
+      
+      <!-- Good Turns 頁面 -->
+      <div id="rewardsPage" class="app-page">
+        <button class="back-home-btn" data-home>← 返回首頁</button>
+      
+        <section id="rewardsSection">
+          <div class="section-heading">
+            <h2>🎟️ Good Turns!</h2>
+            <p>好寶寶集點卡 ♡</p>
+          </div>
+      
+          <div class="points-panel">
+            <div>MY POINTS</div>
+            <div class="points-number" id="myPoints">0</div>
+            <div>POINTS ♡</div>
+          </div>
+      
+          <form class="points-form" id="manualPointsForm">
+            <h3>✨ 新增點數</h3>
+      
+            <label for="manualPoints">增加幾點？</label>
+            <input id="manualPoints" type="number"
+              min="1" max="10000" required>
+      
+            <label for="manualReason">原因</label>
+            <input id="manualReason" type="text"
+              maxlength="200" placeholder="例如：今天很乖！" required>
+      
+            <button class="points-btn" type="submit">Add Points ♡</button>
+            <div class="points-status" id="manualPointsStatus"></div>
+          </form>
+      
+          <form class="points-form" id="rewardForm">
+            <h3>🎁 新增獎勵</h3>
+      
+            <label for="rewardTitle">獎勵名稱</label>
+            <input id="rewardTitle" type="text"
+              maxlength="100" placeholder="例如：一頓大餐" required>
+      
+            <label for="rewardDescription">獎勵說明</label>
+            <textarea id="rewardDescription"
+              maxlength="500" placeholder="想要兌換什麼？"></textarea>
+      
+            <label for="rewardCost">需要幾點？</label>
+            <input id="rewardCost" type="number"
+              min="1" max="100000" required>
+      
+            <button class="points-btn" type="submit">Create Reward ♡</button>
+            <div class="points-status" id="rewardFormStatus"></div>
+          </form>
+      
+          <div class="points-subheading">🎁 獎勵清單</div>
+          <div id="rewardList">
+            <div class="empty-memories">Loading......</div>
+          </div>
+      
+          <div class="points-subheading">💌 待確認的兌換</div>
+          <div id="redemptionList">
+            <div class="empty-memories">Loading......</div>
+          </div>
+      
+          <div class="points-subheading">📖 點數紀錄</div>
+          <div id="transactionList">
+            <div class="empty-memories">Loading......</div>
+          </div>
+        </section>
+      </div>
+      
     </main>
 
     <footer>

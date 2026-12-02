@@ -36,9 +36,17 @@
 
     button { cursor: pointer; }
 
-    #loginScreen {
+    #nfcGate {
       min-height: 100vh;
       display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    
+    #loginScreen {
+      min-height: 100vh;
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 24px;
@@ -581,6 +589,24 @@
 
 <body>
 
+  <body>
+
+  <!-- NFC 等待畫面 -->
+  <section id="nfcGate">
+    <div class="login-card">
+      <div class="login-logo">Lumos Day ✨</div>
+      <div class="login-subtitle">CURLY DOG &amp; SLEEPY CAT</div>
+
+      <div style="font-size:42px; margin:25px 0;">🐕 🐈</div>
+      <h2>Our little secret place</h2>
+      <div class="login-hint">
+        請感應我們的專屬 NFC 卡片<br>
+        開啟 Lumos Day ♡
+      </div>
+      <div style="font-size:24px;">🌙 ✨</div>
+    </div>
+  </section>
+
   <!-- 登入畫面 -->
   <section id="loginScreen">
     <div class="login-card">
@@ -766,6 +792,27 @@
 
   <script>
   (function () {
+
+        // NFC 專屬入口
+    const NFC_ACCESS_CODE =
+      "Lumos-7f3a9c2e-81d4-4b6f-a205-c9e73d18";
+
+    const nfcGate = document.getElementById("nfcGate");
+
+    function checkNfcAccess() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("nfc");
+
+      if (code === NFC_ACCESS_CODE) {
+        nfcGate.style.display = "none";
+        return true;
+      }
+
+      nfcGate.style.display = "flex";
+      loginScreen.style.display = "none";
+      appScreen.style.display = "none";
+      return false;
+    }
     const SUPABASE_URL = "https://lttnbiwyosxaciggphei.supabase.co";
     const SUPABASE_KEY = "sb_publishable_kffwFu-4hfWa3_P0uD1law_crdsSZGb";
 
@@ -1460,7 +1507,13 @@
     // 初始化
     async function initialize() {
       updateLoveDays();
-      showLogin();
+
+    // 沒有正確的 NFC 通關碼，就停留在等待畫面
+    if (!checkNfcAccess()) {
+      return;
+    }
+
+    showLogin();
 
       const { data, error } = await supabaseClient.auth.getSession();
 

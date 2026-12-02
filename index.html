@@ -501,6 +501,68 @@
 
     
 
+
+    /* Date Plans 約會計畫 */
+    #datesSection {
+      width: calc(100% - 30px);
+      max-width: 650px;
+      margin: 45px auto;
+      padding: 25px 20px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+    .date-plan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 25px;
+    }
+    .date-plan-card {
+      padding: 17px;
+      background: #FBF9FD;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+    }
+    .date-plan-card.completed { opacity: .72; }
+    .date-plan-title {
+      color: var(--deep-purple);
+      font-size: 16px;
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+    .date-plan-details {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .date-plan-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 13px;
+    }
+    .date-plan-actions button {
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--deep-purple);
+      font-size: 11px;
+    }
+    .date-plan-actions .delete-plan-btn { color: #B56F87; }
+    .date-plan-actions label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
     @media (max-width: 480px) {
       header { padding-top: 27px; }
       header h1 { font-size: 33px; }
@@ -586,7 +648,7 @@
           <small>留言區</small>
         </a>
 
-        <a class="item" href="#dates">
+        <a class="item" href="#datesSection">
           <span class="emoji">🗓️</span>
           <strong>Where are we going?</strong>
           <small>去哪裡?</small>
@@ -663,7 +725,44 @@
         </div>
       </section>
 
-      
+
+      <!-- Date Plans 約會計畫 -->
+      <section id="datesSection">
+        <div class="section-heading">
+          <h2>🗓️ Where are we going?</h2>
+          <p>Let's make a little plan together ♡</p>
+        </div>
+
+        <form class="memory-form" id="datePlanForm">
+          <label for="planTitle">約會名稱 *</label>
+          <input id="planTitle" type="text" maxlength="100"
+            placeholder="例如：一起去看海" required>
+
+          <label for="planDate">日期</label>
+          <input id="planDate" type="date">
+
+          <label for="planTime">時間</label>
+          <input id="planTime" type="time">
+
+          <label for="planLocation">地點</label>
+          <input id="planLocation" type="text" maxlength="200"
+            placeholder="例如：台南美術館">
+
+          <label for="planDescription">備註</label>
+          <textarea id="planDescription" maxlength="2000"
+            placeholder="想做的事、要帶的東西......"></textarea>
+
+          <button class="upload-btn" id="saveDatePlanButton" type="submit">
+            Save Our Plan ♡
+          </button>
+          <div id="datePlanStatus" role="status"></div>
+        </form>
+
+        <div id="datePlanList" class="date-plan-list">
+          <div class="empty-memories">Loading...... ♡</div>
+        </div>
+      </section>
+
     </main>
 
     <footer>
@@ -699,6 +798,10 @@
     const messageList = document.getElementById("messageList");
     const messageStatus = document.getElementById("messageStatus");
     const sendMessageButton = document.getElementById("sendMessageButton");
+    const datePlanForm = document.getElementById("datePlanForm");
+    const datePlanList = document.getElementById("datePlanList");
+    const datePlanStatus = document.getElementById("datePlanStatus");
+    const saveDatePlanButton = document.getElementById("saveDatePlanButton");
 
 
     let currentUser = null;
@@ -741,6 +844,7 @@
       showHome(user.email);
       await loadMemories();
       await loadMessages();
+      await loadDatePlans();
 
       return true;
     }
@@ -991,6 +1095,220 @@
         messageList.appendChild(card);
       }
     }
+
+
+    // 載入 Date Plans 約會計畫
+    function formatPlanDate(dateString) {
+      if (!dateString) return "";
+      const [year, month, day] = dateString.split("-");
+      return `${year}/${month}/${day}`;
+    }
+
+    async function loadDatePlans() {
+      datePlanList.innerHTML =
+        '<div class="empty-memories">正在載入約會計畫 ♡</div>';
+
+      const { data, error } = await supabaseClient
+        .from("date_plans")
+        .select("*")
+        .eq("couple_id", currentCoupleId)
+        .order("plan_date", { ascending: true, nullsFirst: false })
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Date plans loading error:", error);
+        datePlanList.innerHTML =
+          '<div class="empty-memories">載入失敗：' +
+          escapeHTML(error.message) + '</div>';
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        datePlanList.innerHTML =
+          '<div class="empty-memories">還沒有約會計畫，一起安排第一次約會吧 ♡</div>';
+        return;
+      }
+
+      datePlanList.innerHTML = "";
+
+      for (const plan of data) {
+        const card = document.createElement("article");
+        card.className = "date-plan-card";
+        if (plan.is_completed) card.classList.add("completed");
+
+        const title = document.createElement("div");
+        title.className = "date-plan-title";
+        title.textContent = (plan.is_completed ? "✓ " : "♡ ") + plan.title;
+
+        const details = document.createElement("div");
+        details.className = "date-plan-details";
+        const lines = [];
+        if (plan.plan_date) lines.push("📅 " + formatPlanDate(plan.plan_date));
+        if (plan.plan_time) lines.push("🕒 " + plan.plan_time.slice(0, 5));
+        if (plan.location) lines.push("📍 " + plan.location);
+        if (plan.description) lines.push(plan.description);
+        details.textContent = lines.join("\n") || "還沒有填寫其他細節";
+
+        const actions = document.createElement("div");
+        actions.className = "date-plan-actions";
+
+        const completedLabel = document.createElement("label");
+        const completedCheckbox = document.createElement("input");
+        completedCheckbox.type = "checkbox";
+        completedCheckbox.checked = !!plan.is_completed;
+        completedCheckbox.addEventListener("change", async () => {
+          completedCheckbox.disabled = true;
+          const { error: updateError } = await supabaseClient
+            .from("date_plans")
+            .update({ is_completed: completedCheckbox.checked })
+            .eq("id", plan.id)
+            .eq("couple_id", currentCoupleId);
+
+          if (updateError) {
+            alert("更新狀態失敗：" + updateError.message);
+            completedCheckbox.checked = !!plan.is_completed;
+            completedCheckbox.disabled = false;
+            return;
+          }
+          await loadDatePlans();
+        });
+        completedLabel.appendChild(completedCheckbox);
+        completedLabel.appendChild(document.createTextNode("已完成"));
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.textContent = "Edit";
+        editButton.addEventListener("click", async () => {
+          const newTitle = prompt("約會名稱：", plan.title);
+          if (newTitle === null) return;
+          if (!newTitle.trim()) {
+            alert("約會名稱不能空白喔！");
+            return;
+          }
+          const newDate = prompt("日期（YYYY-MM-DD，可留空）：", plan.plan_date || "");
+          if (newDate === null) return;
+          const newTime = prompt("時間（HH:MM，可留空）：", plan.plan_time ? plan.plan_time.slice(0, 5) : "");
+          if (newTime === null) return;
+          const newLocation = prompt("地點（可留空）：", plan.location || "");
+          if (newLocation === null) return;
+          const newDescription = prompt("備註（可留空）：", plan.description || "");
+          if (newDescription === null) return;
+
+          const dateValue = newDate.trim();
+          const timeValue = newTime.trim();
+          if (dateValue && !/^\\d{4}-\\d{2}-\\d{2}$/.test(dateValue)) {
+            alert("日期格式請使用 YYYY-MM-DD。");
+            return;
+          }
+          if (timeValue && !/^\\d{2}:\\d{2}$/.test(timeValue)) {
+            alert("時間格式請使用 HH:MM。");
+            return;
+          }
+
+          editButton.disabled = true;
+          const { error: updateError } = await supabaseClient
+            .from("date_plans")
+            .update({
+              title: newTitle.trim(),
+              plan_date: dateValue || null,
+              plan_time: timeValue || null,
+              location: newLocation.trim() || null,
+              description: newDescription.trim() || null
+            })
+            .eq("id", plan.id)
+            .eq("couple_id", currentCoupleId);
+
+          if (updateError) {
+            alert("修改失敗：" + updateError.message);
+            editButton.disabled = false;
+            return;
+          }
+          await loadDatePlans();
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-plan-btn";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", async () => {
+          if (!confirm("確定要刪除這個約會計畫嗎？")) return;
+          deleteButton.disabled = true;
+          const { error: deleteError } = await supabaseClient
+            .from("date_plans")
+            .delete()
+            .eq("id", plan.id)
+            .eq("couple_id", currentCoupleId);
+
+          if (deleteError) {
+            alert("刪除失敗：" + deleteError.message);
+            deleteButton.disabled = false;
+            return;
+          }
+          await loadDatePlans();
+        });
+
+        actions.appendChild(completedLabel);
+        actions.appendChild(editButton);
+        actions.appendChild(deleteButton);
+        card.appendChild(title);
+        card.appendChild(details);
+        card.appendChild(actions);
+        datePlanList.appendChild(card);
+      }
+    }
+
+    // 新增 Date Plans 約會計畫
+    datePlanForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!currentUser || !currentCoupleId) {
+        datePlanStatus.textContent = "請先登入。";
+        return;
+      }
+
+      const title = document.getElementById("planTitle").value.trim();
+      const date = document.getElementById("planDate").value;
+      const time = document.getElementById("planTime").value;
+      const location = document.getElementById("planLocation").value.trim();
+      const description = document.getElementById("planDescription").value.trim();
+
+      if (!title) {
+        datePlanStatus.textContent = "請填寫約會名稱。";
+        return;
+      }
+
+      saveDatePlanButton.disabled = true;
+      saveDatePlanButton.textContent = "Saving...";
+      datePlanStatus.textContent = "正在保存約會計畫 ♡";
+
+      try {
+        const { error } = await supabaseClient
+          .from("date_plans")
+          .insert({
+            couple_id: currentCoupleId,
+            user_id: currentUser.id,
+            title,
+            plan_date: date || null,
+            plan_time: time || null,
+            location: location || null,
+            description: description || null
+          });
+
+        if (error) {
+          datePlanStatus.textContent = "儲存失敗：" + error.message;
+          return;
+        }
+
+        datePlanForm.reset();
+        datePlanStatus.textContent = "約會計畫已保存！♡";
+        await loadDatePlans();
+      } catch (error) {
+        datePlanStatus.textContent = "發生錯誤：" + error.message;
+      } finally {
+        saveDatePlanButton.disabled = false;
+        saveDatePlanButton.textContent = "Save Our Plan ♡";
+      }
+    });
 
     // 發送 Love Letters 留言
     messageForm.addEventListener("submit", async (event) => {

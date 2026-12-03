@@ -984,11 +984,23 @@
               <p>好寶寶集點卡</p>
             </div>
         
+            
             <div class="points-panel">
-              <div>MY POINTS</div>
-              <div class="points-number" id="myPoints">0</div>
+              <div>OUR POINTS</div>
+            
+              <div class="my-points-display">
+                🐈 我的點數
+                <div class="points-number" id="myPoints">0</div>
+              </div>
+            
+              <div class="partner-points-display">
+                🐕 另一半的點數
+                <div class="points-number" id="partnerPoints">0</div>
+              </div>
+            
               <div>POINTS</div>
             </div>
+
         
             <form class="points-form" id="manualPointsForm">
               <h3>🎟️新增點數</h3>
@@ -1815,27 +1827,52 @@ if (
         await loadTransactions();
       }
       
-      // 目前登入者的點數餘額
+      // 載入雙方點數餘額
       async function loadMyPoints() {
+        const partnerPointsElement = document.getElementById("partnerPoints");
+      
+        const { data: members, error: memberError } = await supabaseClient
+          .from("couple_members")
+          .select("user_id")
+          .eq("couple_id", currentCoupleId)
+          .neq("user_id", currentUser.id);
+      
+        if (memberError || !members || members.length !== 1) {
+          console.error("Partner loading error:", memberError);
+          myPoints.textContent = "載入失敗";
+          partnerPointsElement.textContent = "載入失敗";
+          return;
+        }
+      
+        const partnerId = members[0].user_id;
+      
         const { data, error } = await supabaseClient
           .from("point_transactions")
-          .select("points_delta")
-          .eq("couple_id", currentCoupleId)
-          .eq("user_id", currentUser.id);
+          .select("user_id, points_delta")
+          .eq("couple_id", currentCoupleId);
       
         if (error) {
           console.error("Points loading error:", error);
           myPoints.textContent = "載入失敗";
+          partnerPointsElement.textContent = "載入失敗";
           return;
         }
       
-        const total = (data || []).reduce(
-          (sum, item) => sum + Number(item.points_delta),
-          0
-        );
+        let myTotal = 0;
+        let partnerTotal = 0;
       
-        myPoints.textContent = total;
+        (data || []).forEach(item => {
+          if (item.user_id === currentUser.id) {
+            myTotal += Number(item.points_delta);
+          } else if (item.user_id === partnerId) {
+            partnerTotal += Number(item.points_delta);
+          }
+        });
+      
+        myPoints.textContent = myTotal;
+        partnerPointsElement.textContent = partnerTotal;
       }
+
       
       // 手動新增點數
       document.getElementById("manualPointsForm")
@@ -1866,10 +1903,10 @@ if (
           status.textContent = "正在新增點數……";
       
           const { error } = await supabaseClient.rpc(
-            "add_manual_points",
+            "add_manual_points", 
             {
               target_couple_id: currentCoupleId,
-              points: points,
+              point_amount: points,
               point_reason: reason
             }
           );
@@ -2145,111 +2182,116 @@ if (
       }
       
 
-        // 點數紀錄
-        async function loadTransactions() {
-          transactionList.innerHTML =
-            '<div class="empty-memories">正在載入點數紀錄……</div>';
-        
-          const { data, error } = await supabaseClient
-            .from("point_transactions")
-            .select("*")
-            .eq("couple_id", currentCoupleId)
-            .eq("user_id", currentUser.id)
-            .order("created_at", { ascending: false });
-        
-          if (error) {
-            transactionList.textContent = "載入失敗：" + error.message;
-            return;
-          }
-        
-          if (!data || data.length === 0) {
-            transactionList.innerHTML =
-              '<div class="empty-memories">還沒有點數紀錄</div>';
-            return;
-          }
-        
-          transactionList.innerHTML = "";
-        
-          for (const item of data) {
-            const card = document.createElement("article");
-            card.className = "transaction-card";
-        
-            const details = document.createElement("div");
-            details.className = "transaction-details";
-        
-            const amount = Number(item.points_delta);
-        
-            const amountText = document.createElement("span");
-            amountText.className =
-              amount >= 0 ? "points-positive" : "points-negative";
-            amountText.textContent =
-              (amount > 0 ? "+" : "") + amount + " 點";
-        
-            const reason = document.createElement("div");
-            reason.textContent = item.reason || "點數異動";
-        
-            const time = document.createElement("div");
-            time.textContent = new Date(item.created_at).toLocaleString("zh-TW");
-        
-            details.appendChild(amountText);
-            details.appendChild(reason);
-            details.appendChild(time);
-            card.appendChild(details);
-        
-            // 只有自己的手動新增正數點數可以刪除
-            if (item.transaction_type === "manual" && amount > 0) {
-              const deleteButton = document.createElement("button");
-              deleteButton.type = "button";
-              deleteButton.className = "delete-points-btn";
-              deleteButton.textContent = "刪除";
-        
-              deleteButton.addEventListener("click", async () => {
-                const confirmed = confirm(
-                  `確定要刪除「${item.reason || "點數異動"}」這筆 +${amount} 點嗎？`
-                );
-        
-                if (!confirmed) return;
-        
-                deleteButton.disabled = true;
-                deleteButton.textContent = "刪除中…";
-        
-                const { data: deletedRows, error: deleteError } =
-                  await supabaseClient
-                    .from("point_transactions")
-                    .delete()
-                    .eq("id", item.id)
-                    .eq("couple_id", currentCoupleId)
-                    .eq("user_id", currentUser.id)
-                    .eq("transaction_type", "manual")
-                    .select("id");
-        
-                if (deleteError) {
-                  alert("刪除失敗：" + deleteError.message);
-                  deleteButton.disabled = false;
-                  deleteButton.textContent = "刪除";
-                  return;
-                }
-        
-                if (!deletedRows || deletedRows.length === 0) {
-                  alert("沒有刪除任何紀錄，請確認資料庫權限設定。");
-                  deleteButton.disabled = false;
-                  deleteButton.textContent = "刪除";
-                  return;
-                }
-        
-                alert("點數紀錄已刪除！");
-                
-                // 重新載入點數餘額與紀錄
-                await loadMyPoints();
-                await loadTransactions();
-              });
-        
-              card.appendChild(deleteButton);
+       
+    // 雙方點數紀錄
+    async function loadTransactions() {
+      transactionList.innerHTML =
+        '<div class="empty-memories">正在載入點數紀錄……</div>';
+    
+      const { data, error } = await supabaseClient
+        .from("point_transactions")
+        .select("*")
+        .eq("couple_id", currentCoupleId)
+        .order("created_at", { ascending: false });
+    
+      if (error) {
+        transactionList.textContent = "載入失敗：" + error.message;
+        return;
+      }
+    
+      if (!data || data.length === 0) {
+        transactionList.innerHTML =
+          '<div class="empty-memories">還沒有點數紀錄</div>';
+        return;
+      }
+    
+      transactionList.innerHTML = "";
+    
+      for (const item of data) {
+        const card = document.createElement("article");
+        card.className = "transaction-card";
+    
+        const details = document.createElement("div");
+        details.className = "transaction-details";
+    
+        const amount = Number(item.points_delta);
+    
+        const amountText = document.createElement("span");
+        amountText.className =
+          amount >= 0 ? "points-positive" : "points-negative";
+        amountText.textContent =
+          (amount > 0 ? "+" : "") + amount + " 點";
+    
+        const reason = document.createElement("div");
+        reason.textContent = item.reason || "點數異動";
+    
+        const sender = document.createElement("div");
+        sender.textContent =
+          "贈送者：" +
+          (item.created_by === currentUser.id ? "我" : "對方");
+    
+        const receiver = document.createElement("div");
+        receiver.textContent =
+          "收到者：" +
+          (item.user_id === currentUser.id ? "我" : "對方");
+    
+        const time = document.createElement("div");
+        time.textContent = new Date(item.created_at).toLocaleString("zh-TW");
+    
+        details.appendChild(amountText);
+        details.appendChild(reason);
+        details.appendChild(sender);
+        details.appendChild(receiver);
+        details.appendChild(time);
+        card.appendChild(details);
+    
+        // 只能刪除自己送出的手動加點
+        if (
+          item.transaction_type === "manual" &&
+          amount > 0 &&
+          item.created_by === currentUser.id
+        ) {
+          const deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.className = "delete-points-btn";
+          deleteButton.textContent = "刪除";
+    
+          deleteButton.addEventListener("click", async () => {
+            if (!confirm(`確定刪除這筆送出的 ${amount} 點嗎？`)) {
+              return;
             }
-        
-            transactionList.appendChild(card);
-          }
+    
+            deleteButton.disabled = true;
+            deleteButton.textContent = "刪除中…";
+    
+            const { data: deletedRows, error: deleteError } =
+              await supabaseClient
+                .from("point_transactions")
+                .delete()
+                .eq("id", item.id)
+                .eq("couple_id", currentCoupleId)
+                .eq("created_by", currentUser.id)
+                .eq("transaction_type", "manual")
+                .select("id");
+    
+            if (deleteError || !deletedRows || deletedRows.length === 0) {
+              alert("刪除失敗：" + (deleteError?.message || "沒有符合條件的紀錄"));
+              deleteButton.disabled = false;
+              deleteButton.textContent = "刪除";
+              return;
+            }
+    
+            await loadMyPoints();
+            await loadTransactions();
+          });
+    
+          card.appendChild(deleteButton);
         }
+    
+        transactionList.appendChild(card);
+      }
+    }
+
 
     
     // 登入

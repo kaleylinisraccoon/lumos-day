@@ -1088,22 +1088,34 @@ let expectedNfcUser = null;
 
   const nfcGate = document.getElementById("nfcGate");
 
-  function checkNfcAccess() {
-    const params = new URLSearchParams(window.location.search);
-    const code = params.get("nfc");
-
-    expectedNfcUser = NFC_USERS[code] || null;
-
-    if (expectedNfcUser) {
-      nfcGate.style.display = "none";
-      return true;
+        function checkNfcAccess() {
+      const params = new URLSearchParams(window.location.search);
+    
+      // 電腦測試入口：只跳過 NFC，不跳過登入
+      const isTestMode = params.get("test") === "1";
+    
+      if (isTestMode) {
+        expectedNfcUser = null;
+        nfcGate.style.display = "none";
+        return true;
+      }
+    
+      // 正常 NFC 感應驗證
+      const code = params.get("nfc");
+      expectedNfcUser = NFC_USERS[code] || null;
+    
+      if (expectedNfcUser) {
+        nfcGate.style.display = "none";
+        return true;
+      }
+    
+      // 沒有 NFC 通行碼，也不是測試模式
+      nfcGate.style.display = "flex";
+      loginScreen.style.display = "none";
+      appScreen.style.display = "none";
+      return false;
     }
-
-    nfcGate.style.display = "flex";
-    loginScreen.style.display = "none";
-    appScreen.style.display = "none";
-    return false;
-  }
+  
     const SUPABASE_URL = "https://lttnbiwyosxaciggphei.supabase.co";
     const SUPABASE_KEY = "sb_publishable_kffwFu-4hfWa3_P0uD1law_crdsSZGb";
 
